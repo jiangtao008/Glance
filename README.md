@@ -34,7 +34,7 @@ MCP 工具：
 
 - 模型：OpenAI 兼容（OpenAI、DeepSeek、通义、智谱、Moonshot、SiliconFlow、OpenRouter、Groq、Mistral、xAI、Ollama、自定义）+ Anthropic、Gemini 原生协议；可拉取模型列表、测试连接。
 - 外观：语言（界面和模型回复）、浅/深/跟随系统、四种主题色。
-- API Key：Electron 下用系统 `safeStorage` 加密保存，页面只能看到脱敏提示；浏览器模式为 0600 文件明文。首次运行会把 `.env` 里的 `OPENAI_*` 迁移进设置。
+- API Key：Electron 下用系统 `safeStorage` 加密保存，页面只能看到脱敏提示；浏览器模式为 0600 文件明文。
 
 ## 目录
 

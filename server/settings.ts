@@ -3,7 +3,7 @@
  * Electron 下由主进程注入 safeStorage 加解密；无加密器时（浏览器开发模式）
  * 以 0600 权限明文保存，并通过 secureStorage=false 告知前端。
  */
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { PRESETS } from "./providers.ts";
@@ -57,7 +57,6 @@ export class SettingsStore {
     mkdirSync(dataDir, { recursive: true });
     this.settingsFile = join(dataDir, "settings.json");
     this.secretsFile = join(dataDir, "secrets.json");
-    const firstRun = !existsSync(this.settingsFile);
     this.settings = { ...DEFAULTS, ...this.readJson<Partial<Settings>>(this.settingsFile) };
     const rawSecrets = this.readJson<Record<string, string>>(this.secretsFile);
     for (const [k, v] of Object.entries(rawSecrets)) {
@@ -67,18 +66,6 @@ export class SettingsStore {
         /* 无法解密（换机器等）则忽略该 Key */
       }
     }
-    if (firstRun) this.importFromEnv();
-  }
-
-  /** 首次运行时，把 .env 里的 OPENAI_* 迁移进设置（兼容旧版 Demo） */
-  private importFromEnv() {
-    const key = process.env.OPENAI_API_KEY;
-    const base = process.env.OPENAI_BASE_URL;
-    if (!key) return;
-    const preset = PRESETS.find((p) => p.baseUrl && base && p.baseUrl === base.replace(/\/+$/, "")) ?? PRESETS.find((p) => p.id === "custom")!;
-    this.settings = { ...this.settings, provider: preset.id, baseUrl: base ?? preset.baseUrl, model: process.env.OPENAI_MODEL ?? preset.defaultModel };
-    this.secrets[preset.id] = key;
-    this.persist();
   }
 
   private readJson<T extends object>(file: string): T {

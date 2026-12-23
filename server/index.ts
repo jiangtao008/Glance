@@ -1,7 +1,6 @@
 /**
  * 浏览器开发模式的独立入口（Electron 模式下由 electron/main.ts 内嵌启动 Bridge）。
  */
-import "dotenv/config";
 import { join } from "node:path";
 import { createBridge } from "./bridge.ts";
 

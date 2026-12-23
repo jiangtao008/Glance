@@ -5,7 +5,6 @@
  *  - 外链交给系统浏览器，限制窗口内导航
  *  - 画布导出图片：页面经 preload 调 save-image，由主进程弹保存对话框并写文件
  */
-import "dotenv/config";
 import { app, BrowserWindow, dialog, ipcMain, nativeImage, safeStorage, shell } from "electron";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
