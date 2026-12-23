@@ -1,6 +1,6 @@
 # Glance（一瞥）
 
-始终悬浮置顶的 Electron 小窗：接收 Kiro 等 Agent 通过本地 MCP 发来的 OpenUI Lang 并实时渲染；也内置可展开的对话，直接调用已配置的模型生成界面。基于 `@openuidev/react-lang` / `@openuidev/lang-core`。
+始终悬浮置顶的 Electron 小窗：接收 Kiro 等 Agent 通过本地 MCP 发来的 OpenUI Lang 并实时渲染；也内置可展开的对话，直接调用已配置的模型生成界面。基于 [OpenUI](https://github.com/thesysdev/openui)（`@openuidev/react-lang` / `@openuidev/lang-core`）。
 
 ```
 Kiro ──stdio──> mcp-stdio (render_ui) ──HTTP──> Bridge(Electron 内) ──SSE──> 窗口渲染
@@ -49,3 +49,14 @@ MCP 工具：
 | `electron/main.ts` | 主进程：内嵌 Bridge、safeStorage、外链走系统浏览器 |
 
 Bridge 只监听 `127.0.0.1` 并校验 Host 头。接收开关默认关闭，重启后也恢复为关闭。
+
+## 致谢
+
+本项目基于 [OpenUI](https://github.com/thesysdev/openui)（MIT License）开发，通过 npm 引入以下包，未修改其源码：
+
+| 包 | 用途 |
+| --- | --- |
+| `@openuidev/lang-core` | OpenUI Lang 解析与校验 |
+| `@openuidev/react-lang` | React 渲染层 |
+| `@openuidev/devtools` | 调试工具 |
+| `@openuidev/cli` | `npm run generate` 从 `src/library.tsx` 生成系统提示词 |
