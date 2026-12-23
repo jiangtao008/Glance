@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
+  <!-- Glance app icon: an eye whose iris is a lens showing rising data bars -->
+  <defs>
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#232766"/>
+      <stop offset="0.5" stop-color="#121538"/>
+      <stop offset="1" stop-color="#080920"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.46">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#5b4bff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#5b4bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#d08cff"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#a08cff"/>
+      <stop offset="0.6" stop-color="#6047f0"/>
+      <stop offset="1" stop-color="#3a2bb8"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 眼眶内部区域：虹膜被上下眼睑裁切，更像真实的眼睛 -->
+    <clipPath id="eye">
+      <path d="M220 512 C 322 334, 702 334, 804 512 C 702 690, 322 690, 220 512 Z"/>
+    </clipPath>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- macOS 图标网格：824×824 圆角方块，四周留白 100 -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#glow)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#sheen)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="3"/>
+
+  <!-- 眼眶内部的暗色底 -->
+  <path d="M220 512 C 322 334, 702 334, 804 512 C 702 690, 322 690, 220 512 Z" fill="#0a0b24" opacity="0.55"/>
+
+  <!-- 虹膜（透镜）+ 数据柱，裁切在眼眶内 -->
+  <g clip-path="url(#eye)">
+    <circle cx="512" cy="512" r="150" fill="#000" opacity="0.45" filter="url(#shadow)"/>
+    <circle cx="512" cy="512" r="140" fill="url(#iris)"/>
+    <circle cx="512" cy="512" r="140" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="5"/>
+    <rect x="446" y="540" width="32" height="64" rx="10" fill="url(#bar)" opacity="0.8"/>
+    <rect x="496" y="494" width="32" height="110" rx="10" fill="url(#bar)" opacity="0.9"/>
+    <rect x="546" y="448" width="32" height="156" rx="10" fill="url(#bar)"/>
+  </g>
+
+  <!-- 眼睛轮廓（发光层 + 主线） -->
+  <path d="M220 512 C 322 334, 702 334, 804 512 C 702 690, 322 690, 220 512 Z"
+        fill="none" stroke="url(#stroke)" stroke-width="30" stroke-linejoin="round" opacity="0.6" filter="url(#soft)"/>
+  <path d="M220 512 C 322 334, 702 334, 804 512 C 702 690, 322 690, 220 512 Z"
+        fill="none" stroke="url(#stroke)" stroke-width="24" stroke-linejoin="round"/>
+
+  <!-- 角膜高光：放在虹膜左上，远离数据柱 -->
+  <circle cx="452" cy="452" r="17" fill="#ffffff" opacity="0.95"/>
+  <circle cx="452" cy="452" r="38" fill="#ffffff" opacity="0.16" filter="url(#soft)"/>
+</svg>

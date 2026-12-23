@@ -1,0 +1,352 @@
+{
+  "root": "Stack",
+  "components": {
+    "Stack": {
+      "signature": "Stack(children: any[], direction?: \"row\" | \"column\", gap?: \"sm\" | \"md\" | \"lg\")",
+      "description": "Layout container; children can be Metric, Chart, DataTable, Card or Stack. direction 'column' (default) stacks vertically; 'row' lays children side by side and wraps (use for a grid of Metrics)."
+    },
+    "Card": {
+      "signature": "Card(title: string, text?: string, children?: (Metric | Chart | DataTable | Stack)[], buttonLabel?: string, action?: ActionExpression)",
+      "description": "Content card with a title, optional body text, optional children (Metric/Chart/DataTable/Stack) and an optional footer button (buttonLabel + action)."
+    },
+    "Metric": {
+      "signature": "Metric(label: string, value: string, change?: string, trend?: \"up\" | \"down\" | \"flat\", action?: ActionExpression)",
+      "description": "KPI card with a label, a formatted value, optional change text (e.g. '+12%') and trend. Optional action runs on click."
+    },
+    "Chart": {
+      "signature": "Chart(type: \"bar\" | \"line\" | \"pie\", labels: string[], series: {name: string, values: number[]}[], title?: string)",
+      "description": "Chart. type: bar for comparisons, line for trends, pie for composition (pie uses only the first series). labels are x-axis categories; each series has one value per label. User can switch the chart type in the UI."
+    },
+    "DataTable": {
+      "signature": "DataTable(columns: string[], rows: (string | number)[][], rowsClickable?: boolean)",
+      "description": "Table with column headers and rows (each row is an array of cell strings/numbers, same order as columns). Columns are sortable by clicking the header. If rowsClickable is true, clicking a row asks the assistant about that row."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Layout",
+      "components": [
+        "Stack",
+        "Card"
+      ],
+      "notes": [
+        "- Use Stack(row) to place several Metric cards side by side."
+      ]
+    },
+    {
+      "name": "Data",
+      "components": [
+        "Metric",
+        "Chart",
+        "DataTable"
+      ],
+      "notes": [
+        "- Use realistic mock data when the user does not provide data."
+      ]
+    }
+  ],
+  "actions": {
+    "Notify": {
+      "signature": "Notify(message: string, level?: \"info\" | \"success\" | \"warning\" = \"info\")",
+      "description": "Shows a toast notification to the user in the app (no model round-trip)."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Stack": {
+        "$ref": "#/$defs/Stack"
+      },
+      "Card": {
+        "$ref": "#/$defs/Card"
+      },
+      "Metric": {
+        "$ref": "#/$defs/Metric"
+      },
+      "Chart": {
+        "$ref": "#/$defs/Chart"
+      },
+      "DataTable": {
+        "$ref": "#/$defs/DataTable"
+      }
+    },
+    "required": [
+      "Stack",
+      "Card",
+      "Metric",
+      "Chart",
+      "DataTable"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Stack": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {}
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "row",
+              "column"
+            ]
+          },
+          "gap": {
+            "type": "string",
+            "enum": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "Layout container; children can be Metric, Chart, DataTable, Card or Stack. direction 'column' (default) stacks vertically; 'row' lays children side by side and wraps (use for a grid of Metrics)."
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Metric"
+                },
+                {
+                  "$ref": "#/$defs/Chart"
+                },
+                {
+                  "$ref": "#/$defs/DataTable"
+                },
+                {
+                  "$ref": "#/$defs/Stack"
+                }
+              ]
+            }
+          },
+          "buttonLabel": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "description": "Content card with a title, optional body text, optional children (Metric/Chart/DataTable/Stack) and an optional footer button (buttonLabel + action)."
+      },
+      "Metric": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ]
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "KPI card with a label, a formatted value, optional change text (e.g. '+12%') and trend. Optional action runs on click."
+      },
+      "ActionExpression": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "open_url"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "continue_conversation"
+              },
+              "context": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Chart": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bar",
+              "line",
+              "pie"
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "labels",
+          "series"
+        ],
+        "additionalProperties": false,
+        "description": "Chart. type: bar for comparisons, line for trends, pie for composition (pie uses only the first series). labels are x-axis categories; each series has one value per label. User can switch the chart type in the UI."
+      },
+      "DataTable": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            }
+          },
+          "rowsClickable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "Table with column headers and rows (each row is an array of cell strings/numbers, same order as columns). Columns are sortable by clicking the header. If rowsClickable is true, clicking a row asks the assistant about that row."
+      }
+    },
+    "actions": {
+      "Notify": {
+        "description": "Shows a toast notification to the user in the app (no model round-trip).",
+        "params": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "level": {
+              "default": "info",
+              "type": "string",
+              "enum": [
+                "info",
+                "success",
+                "warning"
+              ]
+            }
+          },
+          "required": [
+            "message",
+            "level"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

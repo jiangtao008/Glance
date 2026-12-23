@@ -1,0 +1,50 @@
+{
+  "name": "glance",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "generate": "openui generate src/library.tsx --out server/generated/system-prompt.txt --no-telemetry",
+    "predev": "npm run generate",
+    "dev": "concurrently -k -n bridge,web -c blue,green \"tsx watch server/index.ts\" \"vite\"",
+    "build": "npm run generate && tsc && vite build",
+    "typecheck": "tsc",
+    "build:mcp": "esbuild mcp/stdio.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-electron/mcp-stdio.mjs",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=cjs --packages=external --external:electron --outfile=dist-electron/main.cjs && esbuild electron/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist-electron/preload.cjs && npm run build:mcp",
+    "electron:dev": "npm run generate && npm run build:electron && npm run brand && concurrently -k -n vite,app -c green,magenta \"vite\" \"ELECTRON_DEV=1 .glance/Glance.app/Contents/MacOS/Electron .\"",
+    "electron": "npm run build && npm run build:electron && npm run brand && .glance/Glance.app/Contents/MacOS/Electron .",
+    "brand": "node scripts/brand-app.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@openuidev/devtools": "^0.3.2",
+    "@openuidev/lang-core": "^1.4.1",
+    "@openuidev/react-lang": "^1.4.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "html-to-image": "^2.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@openuidev/cli": "^0.6.6",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "main": "dist-electron/main.cjs"
+}
